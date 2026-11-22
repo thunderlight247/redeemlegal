@@ -43,7 +43,7 @@ export default function EnquiryBuilder() {
           href={whatsappLink(message)}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => sendGAEvent("event", "whatsapp_click", { value: "whatsapp_contact" })}
+          onClick={() => sendGAEvent("event", "whatsapp_click", { contact_method: "whatsapp", placement: "enquiry_builder" })}
           className="btn btn-dark w-full"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" /> Open WhatsApp with This Message

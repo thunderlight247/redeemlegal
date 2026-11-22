@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : undefined,
   title: {
-    default: `${site.name} | Documentation services in Ashaiman, Ghana`,
-    template: `%s | ${site.name}`,
+    default: "Commissioner for Oaths in Ashaiman, Tema | Redeem",
+    template: "%s | Redeem",
   },
   description:
     "Commissioner for Oaths services, affidavits, deeds, attestation and notarisation, gazette-related enquiries and book publishing in Ashaiman, Greater Accra, Ghana. Enquire on WhatsApp.",

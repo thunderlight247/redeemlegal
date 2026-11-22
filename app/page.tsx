@@ -53,7 +53,7 @@ export default async function HomePage() {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/services" className="btn btn-gold">Explore Our Services <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              <WhatsAppButton variant="line-light">Enquire on WhatsApp</WhatsAppButton>
+              <WhatsAppButton variant="line-light" placement="home_hero">Enquire on WhatsApp</WhatsAppButton>
             </div>
           </Reveal>
           <Reveal delay={0.15} className="flex justify-center lg:col-span-5">

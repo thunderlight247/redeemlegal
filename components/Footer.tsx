@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { sendGAEvent } from "@next/third-parties/google";
+import PhoneLink from "./PhoneLink";
 import Logo from "./Logo";
 import CoatOfArms from "./CoatOfArms";
 import { navLinks, offices, site, socials, whatsappLink } from "@/lib/site";
@@ -47,13 +48,13 @@ export default function Footer() {
         <div className="md:col-span-3">
           <p className="eyebrow eyebrow-light mb-4">Contact</p>
           <ul className="space-y-3 text-sm">
-            <li><a href={site.phoneHref} className="flex items-center gap-2 hover:text-gold-light"><Phone className="h-4 w-4 text-gold" aria-hidden="true" />{site.phoneDisplay}</a></li>
+            <li><PhoneLink placement="footer" className="flex items-center gap-2 hover:text-gold-light" /></li>
             <li>
               <a
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => sendGAEvent("event", "whatsapp_click", { value: "whatsapp_contact" })}
+                onClick={() => sendGAEvent("event", "whatsapp_click", { contact_method: "whatsapp", placement: "footer" })}
                 className="flex items-center gap-2 hover:text-gold-light"
               >
                 <MessageCircle className="h-4 w-4 text-gold" aria-hidden="true" />
@@ -63,14 +64,29 @@ export default function Footer() {
             {offices.map((o) => (
               <li key={o.name} className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                <a href={o.mapsHref} target="_blank" rel="noopener noreferrer" className="hover:text-gold-light">
+                <a
+                  href={o.mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => sendGAEvent("event", "directions_click", { destination: o.name, placement: "footer" })}
+                  className="hover:text-gold-light"
+                >
                   <span className="text-white">{o.name}</span>
                   <br />
                   {o.detail}
                 </a>
               </li>
             ))}
-            <li><a href={site.emailHref} className="flex items-center gap-2 hover:text-gold-light"><Mail className="h-4 w-4 text-gold" aria-hidden="true" />{site.email}</a></li>
+            <li>
+              <a
+                href={site.emailHref}
+                onClick={() => sendGAEvent("event", "email_click", { placement: "footer" })}
+                className="flex items-center gap-2 hover:text-gold-light"
+              >
+                <Mail className="h-4 w-4 text-gold" aria-hidden="true" />
+                {site.email}
+              </a>
+            </li>
             <li className="text-white/60">{site.hours}</li>
             <li className="flex gap-5 pt-1">
               {socials.map((s) => (

@@ -60,7 +60,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <WhatsAppButton variant="dark" className="hidden !py-2 !text-[0.82rem] sm:inline-flex">
+          <WhatsAppButton variant="dark" placement="header_desktop" className="hidden !py-2 !text-[0.82rem] sm:inline-flex">
             WhatsApp
           </WhatsAppButton>
           <button
@@ -89,7 +89,7 @@ export default function Header() {
               {l.label}
             </Link>
           ))}
-          <WhatsAppButton variant="dark" className="mt-4">Enquire on WhatsApp</WhatsAppButton>
+          <WhatsAppButton variant="dark" placement="header_mobile_menu" className="mt-4">Enquire on WhatsApp</WhatsAppButton>
         </nav>
       </div>
     </header>

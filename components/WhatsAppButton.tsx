@@ -9,15 +9,27 @@ type Props = {
   variant?: "gold" | "dark" | "line-light" | "line-dark";
   children?: React.ReactNode;
   className?: string;
+  placement?: string;
 };
 
-export default function WhatsAppButton({ message, variant = "gold", children = "Enquire on WhatsApp", className = "" }: Props) {
+export default function WhatsAppButton({
+  message,
+  variant = "gold",
+  children = "Enquire on WhatsApp",
+  className = "",
+  placement = "general",
+}: Props) {
   return (
     <a
       href={whatsappLink(message)}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => sendGAEvent("event", "whatsapp_click", { value: "whatsapp_contact" })}
+      onClick={() =>
+        sendGAEvent("event", "whatsapp_click", {
+          contact_method: "whatsapp",
+          placement,
+        })
+      }
       className={`btn btn-${variant} ${className}`}
     >
       <MessageCircle className="h-4 w-4" aria-hidden="true" />

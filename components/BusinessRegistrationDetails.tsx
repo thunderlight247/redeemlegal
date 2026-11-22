@@ -1,5 +1,9 @@
-import { CheckCircle2, Clock, Zap, Building2, User, FileText, Phone, Mail } from "lucide-react";
+"use client";
+
+import { CheckCircle2, Clock, Zap, Building2, User, FileText, Mail } from "lucide-react";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import PhoneLink from "@/components/PhoneLink";
+import { sendGAEvent } from "@next/third-parties/google";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
@@ -235,23 +239,25 @@ Please advise on fee quotation and next steps.`;
               <WhatsAppButton
                 variant="dark"
                 message={whatsappChecklistMessage}
+                placement="business_registration"
               >
                 Submit Details on WhatsApp
               </WhatsAppButton>
               <a
                 href={`mailto:${site.email}?subject=Business%20Registration%20Details&body=${encodeURIComponent(whatsappChecklistMessage)}`}
+                onClick={() => sendGAEvent("event", "email_click", { placement: "business_registration" })}
                 className="btn btn-line-dark text-xs flex items-center gap-2"
               >
                 <Mail className="h-4 w-4" />
                 Email Checklist
               </a>
-              <a
-                href={site.phoneHref}
+              <PhoneLink
+                placement="business_registration"
+                iconClassName="h-4 w-4"
                 className="btn btn-line-dark text-xs flex items-center gap-2"
               >
-                <Phone className="h-4 w-4" />
                 Call: {site.phoneDisplay}
-              </a>
+              </PhoneLink>
             </div>
           </div>
         </div>

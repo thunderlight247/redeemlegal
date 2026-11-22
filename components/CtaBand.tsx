@@ -15,7 +15,7 @@ export default function CtaBand({ title = "Tell Us What You Need to Arrange.", t
           <h2 className="h-display mt-4 text-4xl md:text-5xl">{title}</h2>
           <p className="mt-5 text-white/70">{text}</p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <WhatsAppButton />
+            <WhatsAppButton placement="cta_band" />
             <Link href="/services" className="btn btn-line-light">View Services</Link>
           </div>
         </Reveal>

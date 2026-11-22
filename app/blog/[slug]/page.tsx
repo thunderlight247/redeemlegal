@@ -1,15 +1,44 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Calendar, Phone, ShieldCheck, User } from 'lucide-react'
+import { ArrowLeft, Calendar, ShieldCheck, User } from 'lucide-react'
 import { PortableText, PortableTextComponents } from '@portabletext/react'
 import PageHero from '@/components/PageHero'
 import WhatsAppButton from '@/components/WhatsAppButton'
+import PhoneLink from '@/components/PhoneLink'
 import CommentForm from '@/components/CommentForm'
 import { getApprovedComments, getArticleBySlug, urlFor, type SanityImageSource } from '@/lib/sanity'
 import { site } from '@/lib/site'
 
 export const revalidate = 60
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const article = await getArticleBySlug(slug)
+  if (!article) return { title: 'Article Not Found | Redeem' }
+
+  return {
+    title: `${article.title} | Redeem`,
+    description:
+      article.excerpt ||
+      `${article.title} - Authoritative legal commentary and documentation guide from Redeem Publication and Legal Consult in Ashaiman, Ghana.`,
+    openGraph: {
+      title: article.title,
+      description: article.excerpt,
+      type: 'article',
+      publishedTime: article.publishedAt,
+      authors: article.author ? [article.author] : ['Redeem Legal Editorial Team'],
+      images: article.mainImage?.asset?.url
+        ? [article.mainImage.asset.url]
+        : ['/images/redeem-logo.png'],
+    },
+  }
+}
 
 const categoryLabels: Record<string, string> = {
   'corporate-law': 'Corporate & Commercial Law',
@@ -229,16 +258,16 @@ export default async function ArticlePage({
                 </p>
 
                 <div className="mt-6 space-y-3">
-                  <WhatsAppButton variant="dark" className="w-full justify-center !text-sm">
+                  <WhatsAppButton variant="dark" placement="blog_article_sidebar" className="w-full justify-center !text-sm">
                     Consult on WhatsApp
                   </WhatsAppButton>
-                  <a
-                    href={site.phoneHref}
+                  <PhoneLink
+                    placement="blog_article_sidebar"
+                    iconClassName="h-4 w-4 text-gold-deep"
                     className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-line py-2.5 text-sm font-semibold text-ink transition-colors hover:border-gold hover:text-gold-deep"
                   >
-                    <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
                     Call {site.phoneDisplay}
-                  </a>
+                  </PhoneLink>
                 </div>
 
                 <div className="mt-6 border-t border-line pt-4 text-xs text-muted">

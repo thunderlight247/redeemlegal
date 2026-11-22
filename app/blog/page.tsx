@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, BookOpen, Calendar, User } from 'lucide-react'
@@ -6,6 +7,12 @@ import { getArticles, urlFor } from '@/lib/sanity'
 import WhatsAppButton from '@/components/WhatsAppButton'
 
 export const revalidate = 60
+
+export const metadata: Metadata = {
+  title: 'Legal Publications, Guides & Articles in Ghana | Redeem',
+  description:
+    'Authoritative legal commentary, documentation guides, and educational articles on Ghanaian law, statutory declarations, and court procedures from Redeem.',
+}
 
 const categoryLabels: Record<string, string> = {
   'corporate-law': 'Corporate & Commercial Law',
@@ -49,7 +56,7 @@ export default async function BlogPage() {
               <Link href="/services" className="btn btn-gold text-xs">
                 Explore Legal Services
               </Link>
-              <WhatsAppButton variant="dark" className="!py-2 !text-xs">
+              <WhatsAppButton variant="dark" placement="blog_empty_state" className="!py-2 !text-xs">
                 Enquire with Counsel
               </WhatsAppButton>
             </div>

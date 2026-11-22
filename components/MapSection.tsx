@@ -120,6 +120,13 @@ export default function MapSection() {
                   href={o.mapsHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    sendGAEvent("event", "directions_click", {
+                      destination: o.name,
+                      area: o.area,
+                      placement: "map_card",
+                    })
+                  }
                   className="btn btn-gold flex w-full items-center justify-center gap-2 !py-2.5 !text-xs uppercase tracking-wider shadow-sm"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -133,7 +140,12 @@ export default function MapSection() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => sendGAEvent("event", "whatsapp_click", { value: "whatsapp_contact" })}
+                  onClick={() =>
+                    sendGAEvent("event", "whatsapp_click", {
+                      contact_method: "whatsapp",
+                      placement: `map_card_${o.id}`,
+                    })
+                  }
                   className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-white py-2 text-xs font-medium text-slate-700 transition-colors hover:border-gold hover:text-gold-deep"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />

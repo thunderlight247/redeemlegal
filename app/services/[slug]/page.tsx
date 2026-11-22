@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, HelpCircle, Info, Phone } from "lucide-react";
+import { ArrowRight, Check, HelpCircle, Info } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import PhoneLink from "@/components/PhoneLink";
 import ServiceIcon from "@/components/ServiceIcon";
 import CtaBand from "@/components/CtaBand";
 import { getService, services } from "@/lib/services";
-import { site } from "@/lib/site";
 import Photo from "@/components/Photo";
 import Books from "@/components/Books";
 import HandbookFeature from "@/components/HandbookFeature";
@@ -26,7 +26,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const s = getService(slug);
-  return s ? { title: s.title, description: s.short } : {};
+  return s
+    ? {
+        title: `${s.title} in Ashaiman`,
+        description: `${s.title} services before a Commissioner for Oaths in Ashaiman, Ghana. ${s.short}`,
+      }
+    : {};
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -43,6 +48,32 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div className="wrap grid gap-14 py-16 md:py-20 lg:grid-cols-12">
           <div className="space-y-14 lg:col-span-8">
             <Photo src={images.services[service.slug]} aspect="aspect-[16/7]" focus={images.focus[service.slug]} />
+
+            {/* What to Bring Quick Guidance Card */}
+            <div className="rounded-lg border border-gold/40 bg-sand/30 p-5 md:p-6">
+              <h3 className="font-display text-lg font-semibold text-ink flex items-center gap-2">
+                <Check className="h-5 w-5 text-gold-deep" />
+                What to Bring for This Service
+              </h3>
+              <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 text-xs md:text-sm text-slate-700">
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-gold-deep">•</span>
+                  <span><strong>Valid National ID:</strong> Ghana Card (or Passport) for identity verification.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-gold-deep">•</span>
+                  <span><strong>Relevant Documents:</strong> Any existing agreements, certificates, or court papers.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-gold-deep">•</span>
+                  <span><strong>Passport Photographs:</strong> (If required for affidavits or attestation).</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-gold-deep">•</span>
+                  <span><strong>WhatsApp Confirmation:</strong> Message us beforehand to confirm specific requirements.</span>
+                </li>
+              </ul>
+            </div>
             <Reveal>
               <h2 className="h-display text-3xl md:text-4xl">{service.documentsLabel ?? "Documents We Commonly Assist With"}</h2>
               <ul className="mt-5 flex flex-wrap gap-2">
@@ -128,8 +159,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <ServiceIcon name={service.icon} className="h-7 w-7 text-gold-deep" />
               <h2 className="mt-4 font-display text-2xl font-semibold">Enquire About This Service</h2>
               <p className="mt-2 text-sm text-muted">Message the business to confirm requirements, fees and next steps.</p>
-              <WhatsAppButton variant="dark" message={service.enquiry} className="mt-5 w-full" />
-              <a href={site.phoneHref} className="btn btn-line-dark mt-3 w-full"><Phone className="h-4 w-4" aria-hidden="true" />{site.phoneDisplay}</a>
+              <WhatsAppButton variant="dark" message={service.enquiry} placement="service_sidebar" className="mt-5 w-full" />
+              <PhoneLink placement="service_sidebar" className="btn btn-line-dark mt-3 w-full" />
             </div>
           </aside>
         </div>
