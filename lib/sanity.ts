@@ -8,8 +8,20 @@ export const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || '',
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
   apiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION || '2026-10-15',
-  useCdn: process.env.NODE_ENV === 'production',
+  useCdn: false,
 })
+
+const categoryLabels: Record<string, string> = {
+  'corporate-law': 'Corporate & Commercial Law',
+  litigation: 'Litigation & Dispute Resolution',
+  publications: 'Legal Publications & Journals',
+  compliance: 'Regulatory Compliance',
+  insights: 'General Legal Insights',
+}
+
+export function formatCategory(category: string): string {
+  return categoryLabels[category] || category || 'Legal Publication'
+}
 
 const builder = createImageUrlBuilder(client)
 
@@ -61,6 +73,8 @@ export async function getArticles(): Promise<Article[]> {
         author,
         publishedAt,
         mainImage {
+          hotspot,
+          crop,
           asset-> {
             _id,
             url
@@ -89,6 +103,8 @@ export async function getFeaturedArticles(limit = 3): Promise<Article[]> {
         author,
         publishedAt,
         mainImage {
+          hotspot,
+          crop,
           asset-> {
             _id,
             url
@@ -118,6 +134,8 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
         author,
         publishedAt,
         mainImage {
+          hotspot,
+          crop,
           asset-> {
             _id,
             url

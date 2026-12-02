@@ -8,7 +8,7 @@ import PageHero from '@/components/PageHero'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import PhoneLink from '@/components/PhoneLink'
 import CommentForm from '@/components/CommentForm'
-import { getApprovedComments, getArticleBySlug, urlFor, type SanityImageSource } from '@/lib/sanity'
+import { formatCategory, getApprovedComments, getArticleBySlug, urlFor, type SanityImageSource } from '@/lib/sanity'
 import { site } from '@/lib/site'
 
 export const revalidate = 60
@@ -22,6 +22,10 @@ export async function generateMetadata({
   const article = await getArticleBySlug(slug)
   if (!article) return { title: 'Article Not Found | Redeem' }
 
+  const ogImageUrl = article.mainImage?.asset
+    ? urlFor(article.mainImage as SanityImageSource).width(1200).height(630).fit('crop').auto('format').url()
+    : '/images/redeem-logo.png'
+
   return {
     title: `${article.title} | Redeem`,
     description:
@@ -33,69 +37,116 @@ export async function generateMetadata({
       type: 'article',
       publishedTime: article.publishedAt,
       authors: article.author ? [article.author] : ['Redeem Legal Editorial Team'],
-      images: article.mainImage?.asset?.url
-        ? [article.mainImage.asset.url]
-        : ['/images/redeem-logo.png'],
+      images: [ogImageUrl],
     },
   }
 }
 
-const categoryLabels: Record<string, string> = {
-  'corporate-law': 'Corporate & Commercial Law',
-  litigation: 'Litigation & Dispute Resolution',
-  publications: 'Legal Publications & Journals',
-  compliance: 'Regulatory Compliance',
-  insights: 'General Legal Insights',
-}
-
-function formatCategory(category: string): string {
-  return categoryLabels[category] || category || 'Legal Publication'
-}
-
 const portableTextComponents: PortableTextComponents = {
   block: {
+    h1: ({ children }) => (
+      <h1 className="font-display text-3xl md:text-4xl font-semibold text-ink mt-10 mb-5 pb-2 border-b border-line leading-tight">
+        {children}
+      </h1>
+    ),
     h2: ({ children }) => (
-      <h2 className="font-display text-2xl md:text-3xl font-semibold text-ink mt-10 mb-4 pb-2 border-b border-line">
+      <h2 className="font-display text-2xl md:text-3xl font-semibold text-ink mt-10 mb-4 pb-2 border-b border-line leading-snug">
         {children}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="font-display text-xl md:text-2xl font-semibold text-ink mt-8 mb-3">
+      <h3 className="font-display text-xl md:text-2xl font-semibold text-ink mt-8 mb-3 leading-snug">
         {children}
       </h3>
     ),
     h4: ({ children }) => (
-      <h4 className="font-display text-lg font-semibold text-ink mt-6 mb-2">
+      <h4 className="font-display text-lg font-semibold text-ink mt-6 mb-2 leading-snug">
         {children}
       </h4>
     ),
-    normal: ({ children }) => (
-      <p className="text-slate-700 text-base md:text-lg leading-relaxed mb-6 font-normal">
-        {children}
-      </p>
-    ),
+    normal: ({ children, value }) => {
+      const text = value?.children
+        ?.map((child) => ('text' in child && typeof child.text === 'string' ? child.text : ''))
+        .join('')
+        .trim()
+      if (!text) {
+        return <div className="h-4" aria-hidden="true" />
+      }
+      return (
+        <p className="text-ink/90 text-base md:text-[1.0625rem] leading-[1.8] mb-5 font-normal whitespace-pre-line">
+          {children}
+        </p>
+      )
+    },
     blockquote: ({ children }) => (
-      <blockquote className="my-8 border-l-4 border-gold bg-sand/40 py-4 px-6 italic text-slate-800 rounded-r-lg font-serif">
+      <blockquote className="my-8 border-l-4 border-gold bg-sand/50 py-4 px-6 italic text-ink/90 rounded-r-lg font-display text-xl leading-relaxed">
         {children}
       </blockquote>
     ),
   },
   list: {
-    bullet: ({ children }) => (
-      <ul className="list-disc pl-6 mb-6 space-y-2 text-slate-700 text-base md:text-lg">
+    bullet: ({ children, value }) => (
+      <ul
+        className={`list-disc pl-6 mb-6 space-y-2.5 text-ink/90 text-base md:text-[1.0625rem] leading-relaxed ${
+          value?.level && value.level > 1 ? 'mt-2 mb-2' : ''
+        }`}
+      >
         {children}
       </ul>
     ),
-    number: ({ children }) => (
-      <ol className="list-decimal pl-6 mb-6 space-y-2 text-slate-700 text-base md:text-lg">
+    number: ({ children, value }) => (
+      <ol
+        className={`list-decimal pl-6 mb-6 space-y-2.5 text-ink/90 text-base md:text-[1.0625rem] leading-relaxed ${
+          value?.level && value.level > 1 ? 'mt-2 mb-2' : ''
+        }`}
+      >
         {children}
       </ol>
     ),
   },
+  listItem: {
+    bullet: ({ children }) => <li className="pl-1 marker:text-gold-deep">{children}</li>,
+    number: ({ children }) => <li className="pl-1 marker:font-semibold marker:text-gold-deep">{children}</li>,
+  },
+  marks: {
+    strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
+    em: ({ children }) => <em className="italic">{children}</em>,
+    underline: ({ children }) => <span className="underline underline-offset-4 decoration-gold/70">{children}</span>,
+    'strike-through': ({ children }) => <s className="line-through text-muted">{children}</s>,
+    code: ({ children }) => (
+      <code className="rounded bg-sand px-1.5 py-0.5 font-mono text-[0.9em] text-ink border border-line">
+        {children}
+      </code>
+    ),
+    link: ({ children, value }) => {
+      const href = value?.href || ''
+      const isExternal = href.startsWith('http://') || href.startsWith('https://')
+      if (isExternal) {
+        return (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-gold-deep underline decoration-gold underline-offset-4 transition-colors hover:text-ink"
+          >
+            {children}
+          </a>
+        )
+      }
+      return (
+        <Link
+          href={href || '#'}
+          className="font-medium text-gold-deep underline decoration-gold underline-offset-4 transition-colors hover:text-ink"
+        >
+          {children}
+        </Link>
+      )
+    },
+  },
   types: {
     image: ({ value }) => {
-      if (!value) return null
-      const imgUrl = urlFor(value).width(1200).url()
+      if (!value?.asset) return null
+      const imgUrl = urlFor(value).width(1200).auto('format').url()
       return (
         <figure className="my-8 overflow-hidden rounded-xl border border-line bg-sand/30">
           <Image
@@ -106,7 +157,7 @@ const portableTextComponents: PortableTextComponents = {
             className="w-full h-auto object-cover"
           />
           {value.caption && (
-            <figcaption className="p-3 text-center text-xs text-muted">
+            <figcaption className="border-t border-line bg-ivory/70 px-4 py-3 text-center text-xs text-muted">
               {value.caption}
             </figcaption>
           )}
@@ -129,9 +180,15 @@ export default async function ArticlePage({
   }
 
   const comments = await getApprovedComments(article._id)
+  const heroImageUrl = article.mainImage?.asset
+    ? urlFor(article.mainImage as SanityImageSource).width(1400).auto('format').url()
+    : null
+  const heroObjectPosition = article.mainImage?.hotspot
+    ? `${Math.round(article.mainImage.hotspot.x * 100)}% ${Math.round(article.mainImage.hotspot.y * 100)}%`
+    : undefined
 
   return (
-    <main className="bg-sand/20 min-h-screen">
+    <div className="bg-sand/20 min-h-screen">
       <PageHero
         eyebrow={formatCategory(article.category)}
         title={article.title}
@@ -167,23 +224,25 @@ export default async function ArticlePage({
 
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Main Article Content */}
-          <article className="lg:col-span-8">
-            <div className="rounded-2xl border border-line bg-white p-6 sm:p-10 shadow-sm">
-              {article.mainImage && article.mainImage.asset && (
-                <div className="relative my-6 h-72 w-full overflow-hidden rounded-lg shadow-md md:h-96">
+          <div className="space-y-10 lg:col-span-8">
+            <article className="rounded-2xl border border-line bg-white p-6 sm:p-10 shadow-sm">
+              {heroImageUrl && (
+                <div className="relative mb-8 h-72 w-full overflow-hidden rounded-xl border border-line shadow-sm md:h-96">
                   <Image
                     alt={article.title}
                     className="object-cover"
+                    style={heroObjectPosition ? { objectPosition: heroObjectPosition } : undefined}
                     fill
                     priority
-                    src={article.mainImage.asset.url || urlFor(article.mainImage as SanityImageSource).url()}
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    src={heroImageUrl}
                   />
                 </div>
               )}
 
               {article.excerpt && (
                 <div className="mb-8 border-b border-line pb-6">
-                  <p className="text-lg font-medium leading-relaxed text-slate-800 italic">
+                  <p className="text-lg font-medium leading-relaxed text-ink/85 italic">
                     {article.excerpt}
                   </p>
                 </div>
@@ -196,51 +255,51 @@ export default async function ArticlePage({
                   <p className="text-muted italic">This publication does not contain body content yet.</p>
                 )}
               </div>
+            </article>
 
-              <section
-                aria-labelledby="discussion-heading"
-                className="mt-12 max-w-4xl rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-10"
-              >
-                <div className="border-b border-line pb-5">
-                  <p className="eyebrow">Join the conversation</p>
-                  <h2 id="discussion-heading" className="mt-2 font-display text-3xl font-semibold text-ink">
-                    Discussion
-                  </h2>
-                </div>
+            <section
+              aria-labelledby="discussion-heading"
+              className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-10"
+            >
+              <div className="border-b border-line pb-5">
+                <p className="eyebrow">Join the conversation</p>
+                <h2 id="discussion-heading" className="mt-2 font-display text-3xl font-semibold text-ink">
+                  Discussion
+                </h2>
+              </div>
 
-                <div className="divide-y divide-line">
-                  {comments.length > 0 ? (
-                    comments.map((comment) => (
-                      <article key={comment._id} className="py-6 first:pt-6">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <h3 className="font-semibold text-ink">{comment.name}</h3>
-                          <time className="text-xs text-muted" dateTime={comment.createdAt}>
-                            {new Date(comment.createdAt).toLocaleDateString('en-US', {
-                              year: 'numeric',
-                              month: 'long',
-                              day: 'numeric',
-                            })}
-                          </time>
-                        </div>
-                        <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
-                          {comment.comment}
-                        </p>
-                      </article>
-                    ))
-                  ) : (
-                    <p className="py-6 text-sm text-muted">
-                      There are no approved comments yet. Start the discussion.
-                    </p>
-                  )}
-                </div>
+              <div className="divide-y divide-line">
+                {comments.length > 0 ? (
+                  comments.map((comment) => (
+                    <article key={comment._id} className="py-6 first:pt-6">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 className="font-semibold text-ink">{comment.name}</h3>
+                        <time className="text-xs text-muted" dateTime={comment.createdAt}>
+                          {new Date(comment.createdAt).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                          })}
+                        </time>
+                      </div>
+                      <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
+                        {comment.comment}
+                      </p>
+                    </article>
+                  ))
+                ) : (
+                  <p className="py-6 text-sm text-muted">
+                    There are no approved comments yet. Start the discussion.
+                  </p>
+                )}
+              </div>
 
-                <div className="mt-2 border-t border-line pt-7">
-                  <h3 className="font-display text-2xl font-semibold text-ink">Leave a comment</h3>
-                  <CommentForm articleId={article._id} />
-                </div>
-              </section>
-            </div>
-          </article>
+              <div className="mt-2 border-t border-line pt-7">
+                <h3 className="font-display text-2xl font-semibold text-ink">Leave a comment</h3>
+                <CommentForm articleId={article._id} />
+              </div>
+            </section>
+          </div>
 
           {/* Legal Consultation Sidebar Callout */}
           <aside className="lg:col-span-4">
@@ -302,6 +361,6 @@ export default async function ArticlePage({
           </aside>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

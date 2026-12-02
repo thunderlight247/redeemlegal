@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, BookOpen, Calendar, User } from 'lucide-react'
 import PageHero from '@/components/PageHero'
-import { getArticles, urlFor } from '@/lib/sanity'
+import { formatCategory, getArticles, urlFor } from '@/lib/sanity'
 import WhatsAppButton from '@/components/WhatsAppButton'
 
 export const revalidate = 60
@@ -14,23 +14,11 @@ export const metadata: Metadata = {
     'Authoritative legal commentary, documentation guides, and educational articles on Ghanaian law, statutory declarations, and court procedures from Redeem.',
 }
 
-const categoryLabels: Record<string, string> = {
-  'corporate-law': 'Corporate & Commercial Law',
-  litigation: 'Litigation & Dispute Resolution',
-  publications: 'Legal Publications & Journals',
-  compliance: 'Regulatory Compliance',
-  insights: 'General Legal Insights',
-}
-
-function formatCategory(category: string): string {
-  return categoryLabels[category] || category || 'Legal Publication'
-}
-
 export default async function BlogPage() {
   const articles = await getArticles()
 
   return (
-    <main className="bg-sand/30 min-h-screen">
+    <div className="bg-sand/30 min-h-screen">
       <PageHero
         eyebrow="Publications & Legal Insights"
         title="Knowledge, Law & Practical Guidance"
@@ -143,6 +131,6 @@ export default async function BlogPage() {
           </div>
         )}
       </section>
-    </main>
+    </div>
   )
 }

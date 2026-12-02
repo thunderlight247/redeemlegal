@@ -3,9 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import { areasServed, site, socials } from "@/lib/site";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
+import SiteShell from "@/components/SiteShell";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -71,11 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <SmoothScroll>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-        </SmoothScroll>
+        <SiteShell>{children}</SiteShell>
         <GoogleAnalytics gaId="G-TRW33SK87E" />
       </body>
     </html>

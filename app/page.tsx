@@ -10,7 +10,7 @@ import Photo from "@/components/Photo";
 import { images } from "@/lib/images";
 import { areasServed, offices } from "@/lib/site";
 import { services } from "@/lib/services";
-import { getFeaturedArticles, urlFor } from "@/lib/sanity";
+import { formatCategory, getFeaturedArticles, urlFor } from "@/lib/sanity";
 
 const values = [
   { icon: ClipboardCheck, title: "Accuracy", text: "Careful attention to the details that documents depend on, and clear information about what is needed." },
@@ -349,7 +349,7 @@ export default async function HomePage() {
                     <div className="flex flex-1 flex-col p-6">
                       <div className="mb-3">
                         <span className="inline-block rounded bg-sand px-2.5 py-1 text-[0.72rem] font-semibold uppercase tracking-wider text-gold-deep">
-                          {article.category}
+                          {formatCategory(article.category)}
                         </span>
                       </div>
 
