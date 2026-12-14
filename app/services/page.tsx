@@ -11,6 +11,7 @@ import { publicationSlugs, services, type Service } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "Services",
+  alternates: { canonical: "/services" },
   description: "Affidavits, deeds and power of attorney, name changes, attestation and notarisation, gazette-related services, paralegal consultation, book writing and publishing.",
 };
 

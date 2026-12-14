@@ -5,7 +5,6 @@ import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { sendGAEvent } from "@next/third-parties/google";
 import PhoneLink from "./PhoneLink";
 import Logo from "./Logo";
-import CoatOfArms from "./CoatOfArms";
 import { navLinks, offices, site, socials, whatsappLink } from "@/lib/site";
 import { services } from "@/lib/services";
 
@@ -17,7 +16,6 @@ export default function Footer() {
         <div className="md:col-span-4">
           <div className="flex items-center gap-4">
             <Logo size={88} />
-            <CoatOfArms size={76} />
           </div>
           <p className="mt-5 font-display text-2xl font-semibold text-white">{site.name}</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/65">
@@ -31,7 +29,7 @@ export default function Footer() {
             {navLinks.map((l) => (
               <li key={l.href}><Link href={l.href} className="hover:text-gold-light">{l.label}</Link></li>
             ))}
-            <li><Link href="/privacy" className="hover:text-gold-light">Privacy (Draft)</Link></li>
+            <li><Link href="/privacy" className="hover:text-gold-light">Privacy</Link></li>
           </ul>
         </nav>
 

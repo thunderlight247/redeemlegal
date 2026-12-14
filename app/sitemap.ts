@@ -3,6 +3,9 @@ import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { getArticles } from "@/lib/sanity";
 
+// Rebuild the sitemap at most every hour so new articles appear without a redeploy.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base: MetadataRoute.Sitemap = ["", "/about", "/services", "/blog", "/contact"].map((p) => ({
     url: `${site.url}${p}`,

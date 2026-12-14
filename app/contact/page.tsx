@@ -7,8 +7,9 @@ import ContactMethodsList from "@/components/ContactMethodsList";
 import { languages, site, socials } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact and Offices in Ashaiman | Redeem",
+  title: "Contact and Offices in Ashaiman",
   description: "Contact Redeem Publication and Legal Consult by WhatsApp, phone or email. Offices inside Ashaiman Old District Court, Goshen (Sebrepor) and Tema (Michel Camp).",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

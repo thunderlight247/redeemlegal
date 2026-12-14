@@ -11,6 +11,9 @@ import { images } from "@/lib/images";
 import { areasServed, offices } from "@/lib/site";
 import { services } from "@/lib/services";
 import { formatCategory, getFeaturedArticles, urlFor } from "@/lib/sanity";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const values = [
   { icon: ClipboardCheck, title: "Accuracy", text: "Careful attention to the details that documents depend on, and clear information about what is needed." },
@@ -44,16 +47,19 @@ export default async function HomePage() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/2 hidden h-[36rem] w-[36rem] -translate-y-1/2 rounded-full border border-gold/15 lg:block" />
         <div className="wrap relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-12 lg:py-28">
           <Reveal stagger className="lg:col-span-7">
-            <p className="eyebrow">Tema - Ashaiman, Greater Accra · Ghana</p>
+            <p className="eyebrow">Ashaiman · Tema · Greater Accra, Ghana</p>
             <h1 className="h-display mt-5 text-[2.6rem] sm:text-6xl lg:text-[4.4rem]">
-              Professional Documentation Services. Clear Guidance. Dependable Support.
+              Commissioner for Oaths in Ashaiman and Tema
             </h1>
+            <p className="mt-5 font-display text-2xl text-gold-light sm:text-3xl">
+              Professional documentation services. Clear guidance. Dependable support.
+            </p>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
               Redeem helps individuals with documentation-related services and enquiries in Ghana, from affidavits and deeds to gazette-related and filing matters. Redeem is also a publishing house for educational, religious and general books. Clients in Ghana and abroad are welcome to enquire.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="/services" className="btn btn-gold">Explore Our Services <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              <WhatsAppButton variant="line-light" placement="home_hero">Enquire on WhatsApp</WhatsAppButton>
+              <WhatsAppButton variant="gold" placement="home_hero">Enquire on WhatsApp</WhatsAppButton>
+              <Link href="/services" className="btn btn-line-light">Explore Our Services <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
           </Reveal>
           <Reveal delay={0.15} className="flex justify-center lg:col-span-5">
@@ -241,7 +247,7 @@ export default async function HomePage() {
           <Reveal className="md:col-span-4">
             <p className="eyebrow">Helpful information</p>
             <h2 className="h-display mt-4 text-4xl">Before You Enquire</h2>
-            <p className="mt-4 flex gap-2 text-sm text-muted"><MessageSquareText className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />Draft general information, not legal advice. To be reviewed by management before publication.</p>
+            <p className="mt-4 flex gap-2 text-sm text-muted"><MessageSquareText className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />General information, not legal advice. Requirements differ, so confirm the details when you enquire.</p>
           </Reveal>
           <Reveal className="md:col-span-8">
             <div className="border-t border-line">
