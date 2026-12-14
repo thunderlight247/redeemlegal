@@ -13,6 +13,9 @@ import { services } from "@/lib/services";
 import { formatCategory, getFeaturedArticles, urlFor } from "@/lib/sanity";
 import type { Metadata } from "next";
 
+// Refresh the homepage every minute so new articles show in "Latest Legal Insights".
+export const revalidate = 60;
+
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const values = [
