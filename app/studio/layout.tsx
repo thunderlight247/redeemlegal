@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Editorial Studio | Redeem Publication & Legal Consult",
+  title: { absolute: "Editorial Studio | Redeem Publication & Legal Consult" },
   robots: {
     index: false,
     follow: false,

@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ? {
         title: `${s.title} in Ashaiman`,
         description: `${s.title} services before a Commissioner for Oaths in Ashaiman, Ghana. ${s.short}`,
+        alternates: { canonical: `/services/${s.slug}` },
       }
     : {};
 }

@@ -10,6 +10,7 @@ import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "About",
+  alternates: { canonical: "/about" },
   description: "About Redeem Publication and Legal Consult, a documentation services provider in Ashaiman, Greater Accra, Ghana.",
 };
 

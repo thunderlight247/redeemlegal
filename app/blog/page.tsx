@@ -9,9 +9,10 @@ import WhatsAppButton from '@/components/WhatsAppButton'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Legal Publications, Guides & Articles in Ghana | Redeem',
+  title: 'Legal Publications, Guides & Articles in Ghana',
   description:
     'Authoritative legal commentary, documentation guides, and educational articles on Ghanaian law, statutory declarations, and court procedures from Redeem.',
+  alternates: { canonical: '/blog' },
 }
 
 export default async function BlogPage() {

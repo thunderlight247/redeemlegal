@@ -8,7 +8,7 @@ import PageHero from '@/components/PageHero'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import PhoneLink from '@/components/PhoneLink'
 import CommentForm from '@/components/CommentForm'
-import { formatCategory, getApprovedComments, getArticleBySlug, urlFor, type SanityImageSource } from '@/lib/sanity'
+import { formatCategory, getApprovedComments, getArticleBySlug, getArticles, urlFor, type SanityImageSource } from '@/lib/sanity'
 import { site } from '@/lib/site'
 
 export const revalidate = 60
@@ -20,14 +20,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const article = await getArticleBySlug(slug)
-  if (!article) return { title: 'Article Not Found | Redeem' }
+  if (!article) return { title: 'Article Not Found' }
 
   const ogImageUrl = article.mainImage?.asset
     ? urlFor(article.mainImage as SanityImageSource).width(1200).height(630).fit('crop').auto('format').url()
     : '/images/redeem-logo.png'
 
   return {
-    title: `${article.title} | Redeem`,
+    title: article.title,
+    alternates: { canonical: `/blog/${slug}` },
     description:
       article.excerpt ||
       `${article.title} - Authoritative legal commentary and documentation guide from Redeem Publication and Legal Consult in Ashaiman, Ghana.`,
@@ -180,6 +181,9 @@ export default async function ArticlePage({
   }
 
   const comments = await getApprovedComments(article._id)
+  const moreArticles = (await getArticles())
+    .filter((a) => a._id !== article._id && a.slug?.current)
+    .slice(0, 3)
   const heroImageUrl = article.mainImage?.asset
     ? urlFor(article.mainImage as SanityImageSource).width(1400).auto('format').url()
     : null
@@ -202,7 +206,7 @@ export default async function ArticlePage({
           )}
           <span className="inline-flex items-center gap-2">
             <Calendar className="h-4 w-4 text-gold" aria-hidden="true" />
-            {new Date(article.publishedAt).toLocaleDateString('en-US', {
+            {new Date(article.publishedAt).toLocaleDateString('en-GB', {
               year: 'numeric',
               month: 'long',
               day: 'numeric',
@@ -257,6 +261,30 @@ export default async function ArticlePage({
               </div>
             </article>
 
+            {moreArticles.length > 0 && (
+              <section
+                aria-labelledby="more-articles-heading"
+                className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-10"
+              >
+                <p className="eyebrow">Keep reading</p>
+                <h2 id="more-articles-heading" className="mt-2 font-display text-3xl font-semibold text-ink">
+                  More Articles
+                </h2>
+                <ul className="mt-5 divide-y divide-line">
+                  {moreArticles.map((a) => (
+                    <li key={a._id} className="py-4">
+                      <Link
+                        href={`/blog/${a.slug.current}`}
+                        className="font-display text-xl font-semibold text-ink transition-colors hover:text-gold-deep"
+                      >
+                        {a.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <section
               aria-labelledby="discussion-heading"
               className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-10"
@@ -275,7 +303,7 @@ export default async function ArticlePage({
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h3 className="font-semibold text-ink">{comment.name}</h3>
                         <time className="text-xs text-muted" dateTime={comment.createdAt}>
-                          {new Date(comment.createdAt).toLocaleDateString('en-US', {
+                          {new Date(comment.createdAt).toLocaleDateString('en-GB', {
                             year: 'numeric',
                             month: 'long',
                             day: 'numeric',
@@ -309,11 +337,11 @@ export default async function ArticlePage({
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-xl font-semibold text-ink">
-                  Need Legal Guidance on this Topic?
+                  Need Help with This Document?
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   Redeem assists clients across Ghana and internationally with documentation,
-                  Commissioner for Oaths verifications, court filings, and regulatory procedures.
+                  affidavits, statutory declarations and other Commissioner for Oaths services.
                 </p>
 
                 <div className="mt-6 space-y-3">
@@ -351,7 +379,7 @@ export default async function ArticlePage({
                   handbooks and authored volumes.
                 </p>
                 <Link
-                  href="/services#handbook"
+                  href="/services/book-writing-and-publishing"
                   className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-light hover:underline"
                 >
                   View Publications & Handbooks →
